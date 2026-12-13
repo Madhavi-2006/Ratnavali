@@ -14,19 +14,49 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Poppins',sans-serif;background:#102B22;color:#F8F4EB}
-button{font-family:inherit}
+button{font-family:inherit;cursor:pointer}
 
 /* NAVBAR */
 .navbar{
 padding:18px 7%;display:flex;justify-content:space-between;
 align-items:center;background:#0A1E17;
 border-bottom:1px solid rgba(198,161,91,.3);
+position:sticky;top:0;z-index:1000;
 }
 .nav-logo{font:500 27px 'Playfair Display';letter-spacing:4px;color:#D6B779}
-.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links{display:flex;gap:25px;align-items:center;flex-wrap:wrap}
 .nav-links a{color:#F8F4EB;text-decoration:none;font-size:12px}
 .nav-links a:hover{color:#D6B779}
 .nav-links span{color:#D6B779;margin-right:6px}
+
+.nav-icon{
+background:transparent;border:0;color:#E4C98F;
+font-size:22px;position:relative;padding:5px 8px;
+}
+.nav-icon:hover{color:white}
+.nav-count{
+position:absolute;top:-4px;right:-3px;
+background:#C6A15B;color:#102B22;
+font-size:9px;font-weight:600;
+min-width:17px;height:17px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+}
+
+/* SIMPLE BACK ARROW */
+.slide-back{
+position:absolute;
+top:25px;
+left:25px;
+background:transparent;
+border:none;
+color:#D6B779;
+font-size:29px;
+line-height:1;
+cursor:pointer;
+z-index:20;
+padding:3px;
+}
+.slide-back:hover{color:#FFFFFF}
 
 /* HOME */
 #homePage{display:block}
@@ -46,11 +76,11 @@ letter-spacing:12px;color:#E4C98F;margin-bottom:15px;
 .hero-description{max-width:650px;margin:0 auto 38px;font-size:13px;line-height:2;color:#E8E1D5}
 .explore-btn,.outline-btn{
 padding:15px 38px;border:1px solid #D6B779;background:transparent;
-color:#E4C98F;font-size:11px;letter-spacing:3px;cursor:pointer;transition:.3s;
+color:#E4C98F;font-size:11px;letter-spacing:3px;transition:.3s;
 }
 .explore-btn:hover,.outline-btn:hover{background:#C6A15B;color:#102B22}
 
-/* ABOUT AND CONTACT */
+/* ABOUT */
 .info-section{
 display:grid;grid-template-columns:1.4fr 1fr;gap:50px;
 padding:75px 9%;background:#F8F4EB;color:#29251F;
@@ -61,12 +91,8 @@ padding:75px 9%;background:#F8F4EB;color:#29251F;
 .info-section h2 span{color:#A78343;font-style:italic}
 .info-section p{font-size:12px;line-height:2.2;color:#625C51}
 .gold-line{width:65px;height:1px;background:#C6A15B;margin:22px auto}
-
 .contact-details{margin-top:22px}
-.contact-item{
-display:flex;align-items:center;gap:13px;
-margin-bottom:18px;color:#625C51;font-size:12px;
-}
+.contact-item{display:flex;align-items:center;gap:13px;margin-bottom:18px;color:#625C51;font-size:12px}
 .contact-icon{
 width:38px;height:38px;border:1px solid #C6A15B;border-radius:50%;
 display:flex;align-items:center;justify-content:center;
@@ -74,19 +100,10 @@ color:#A78343;flex-shrink:0;font-size:16px;
 }
 .contact-item a{color:inherit;text-decoration:none}
 .contact-item a:hover{color:#A78343}
-
-.founder-card{
-margin-top:28px;padding:20px;background:#EEE6D8;
-border-left:3px solid #C6A15B;
-}
-.founder-card .founder-label{
-font-size:10px;letter-spacing:3px;color:#A78343;margin-bottom:8px;
-}
-.founder-card h3{
-font:500 23px 'Playfair Display';color:#102B22;margin-bottom:6px;
-}
+.founder-card{margin-top:28px;padding:20px;background:#EEE6D8;border-left:3px solid #C6A15B}
+.founder-card .founder-label{font-size:10px;letter-spacing:3px;color:#A78343;margin-bottom:8px}
+.founder-card h3{font:500 23px 'Playfair Display';color:#102B22;margin-bottom:6px}
 .founder-card p{font-size:11px;color:#625C51}
-
 .social-links{display:flex;gap:13px;margin-top:25px}
 .social-links a{
 width:36px;height:36px;border:1px solid #C6A15B;border-radius:50%;
@@ -103,7 +120,7 @@ footer p{color:#BDB5A7;font-size:11px;line-height:2}
 .footer-links a{color:#E4C98F;text-decoration:none;font-size:11px;margin:0 10px}
 
 /* CATEGORIES */
-#collections{display:none;min-height:100vh;padding:80px 8% 70px;background:#102B22}
+#collections{display:none;min-height:100vh;padding:80px 8% 70px;background:#102B22;position:relative}
 .collections-heading{text-align:center;margin-bottom:45px}
 .collection-label{color:#C6A15B;font-size:11px;letter-spacing:5px;margin-bottom:15px}
 .collections-heading h2{font:400 clamp(35px,5vw,55px) 'Playfair Display'}
@@ -121,34 +138,34 @@ text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.9));
 .view-more{text-align:center;margin-top:50px}
 .view-more button{
 padding:15px 42px;border:1px solid #C6A15B;color:#E4C98F;
-background:transparent;font-size:11px;letter-spacing:3px;cursor:pointer;transition:.3s;
+background:transparent;font-size:11px;letter-spacing:3px;transition:.3s;
 }
 .view-more button:hover{background:#C6A15B;color:#102B22}
 
 /* PRODUCTS */
-#productsSlide{display:none;min-height:100vh;padding:65px 6%;background:#102B22}
+#productsSlide,#savedSlide{
+display:none;min-height:100vh;padding:65px 6%;background:#102B22;position:relative;
+}
 .products-heading{text-align:center;margin-bottom:35px}
 .products-heading p{color:#C6A15B;font-size:11px;letter-spacing:4px;margin-bottom:12px}
 .products-heading h2{font:400 clamp(32px,5vw,52px) 'Playfair Display'}
 .products-heading h2 span{color:#D6B779;font-style:italic}
 .back-btn{
 display:block;margin:0 auto 30px;padding:12px 25px;background:transparent;
-border:1px solid #C6A15B;color:#E4C98F;cursor:pointer;letter-spacing:2px;font-size:10px;
+border:1px solid #C6A15B;color:#E4C98F;letter-spacing:2px;font-size:10px;
 }
 .back-btn:hover{background:#C6A15B;color:#102B22}
 .product-tools{text-align:center;margin-bottom:25px}
 .product-tools select{
-padding:11px 18px;background:#F8F4EB;color:#102B22;
-border:1px solid #C6A15B;font-family:inherit;
+padding:11px 18px;background:#F8F4EB;color:#102B22;border:1px solid #C6A15B;font-family:inherit;
 }
-.cart-count{color:#E4C98F;font-size:13px;margin-top:15px}
 .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
 .product-card{background:#F8F4EB;color:#29251F;overflow:hidden}
 .product-image{position:relative;height:250px;background:#E9E1D2}
 .product-image img{width:100%;height:100%;object-fit:cover;display:block}
 .product-like{
 position:absolute;top:12px;right:12px;width:38px;height:38px;
-border:0;border-radius:50%;background:white;color:#333;font-size:22px;cursor:pointer;
+border:0;border-radius:50%;background:white;color:#333;font-size:22px;
 }
 .product-like.liked{color:red}
 .product-details{padding:17px;text-align:center}
@@ -158,12 +175,35 @@ border:0;border-radius:50%;background:white;color:#333;font-size:22px;cursor:poi
 .product-actions{display:grid;gap:8px}
 .product-actions button{
 padding:11px 8px;border:1px solid #A78343;background:transparent;
-color:#102B22;cursor:pointer;font-size:10px;letter-spacing:1px;transition:.3s;
+color:#102B22;font-size:10px;letter-spacing:1px;transition:.3s;
 }
 .product-actions button:hover{background:#102B22;color:#E4C98F}
 .product-actions .buy-btn{background:#102B22;color:#E4C98F}
 .product-actions .buy-btn:hover{background:#C6A15B;color:#102B22}
-.empty-message{text-align:center;color:#E4C98F;padding:30px;display:none}
+.empty-message{text-align:center;color:#E4C98F;padding:35px;display:none}
+.cart-count{text-align:center;color:#E4C98F;font-size:13px;margin-top:15px}
+
+/* WISHLIST AND CART */
+.saved-summary{text-align:center;color:#D6B779;margin-bottom:25px;font-size:12px}
+.remove-btn{
+margin-top:8px;padding:9px 12px;width:100%;
+border:1px solid #A78343;background:transparent;color:#102B22;
+font-size:10px;
+}
+.remove-btn:hover{background:#102B22;color:#E4C98F}
+.qty-controls{
+display:flex;justify-content:center;align-items:center;gap:15px;margin:12px 0;
+color:#102B22;font-size:13px;
+}
+.qty-controls button{
+width:28px;height:28px;border:1px solid #A78343;
+background:transparent;color:#102B22;font-size:17px;
+}
+.saved-empty{
+text-align:center;padding:65px 15px;color:#E4C98F;
+font:25px 'Playfair Display';
+}
+.saved-empty p{font:12px 'Poppins';margin-top:12px;color:#D8D0C2}
 
 /* ORDER FORM */
 .order-modal{
@@ -173,20 +213,10 @@ background:rgba(0,0,0,.82);overflow-y:auto;padding:20px 12px;
 .order-box{
 max-width:650px;margin:20px auto;background:#F8F4EB;
 color:#29251F;padding:30px;border:1px solid #C6A15B;
-box-shadow:0 10px 50px rgba(0,0,0,.4);
 }
-.order-logo{
-font:500 30px 'Playfair Display';letter-spacing:4px;
-color:#A78343;text-align:center;
-}
-.order-subtitle{
-text-align:center;font-size:10px;letter-spacing:3px;
-color:#625C51;margin:8px 0 20px;
-}
-.order-product{
-background:#EDE5D7;padding:15px;margin-bottom:22px;
-text-align:center;color:#102B22;font-size:14px;
-}
+.order-logo{font:500 30px 'Playfair Display';letter-spacing:4px;color:#A78343;text-align:center}
+.order-subtitle{text-align:center;font-size:10px;letter-spacing:3px;color:#625C51;margin:8px 0 20px}
+.order-product{background:#EDE5D7;padding:15px;margin-bottom:22px;text-align:center;color:#102B22;font-size:14px}
 .order-product strong{display:block;font:20px 'Playfair Display';margin-bottom:5px}
 .order-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .order-field{display:flex;flex-direction:column;gap:6px}
@@ -194,115 +224,66 @@ text-align:center;color:#102B22;font-size:14px;
 .order-field label{font-size:11px;color:#625C51}
 .order-field input,.order-field textarea,.order-field select{
 width:100%;padding:12px;border:1px solid #D6C7A7;
-background:white;font-family:inherit;font-size:12px;color:#29251F;
-outline:none;border-radius:0;
+background:white;font-family:inherit;font-size:12px;color:#29251F;outline:none;
 }
 .order-field input:focus,.order-field textarea:focus,.order-field select:focus{border-color:#A78343}
 .order-field textarea{min-height:75px;resize:vertical}
-.order-total{
-background:#EDE5D7;padding:13px;margin-top:18px;
-text-align:center;color:#102B22;font-weight:600;
-}
+.order-total{background:#EDE5D7;padding:13px;margin-top:18px;text-align:center;color:#102B22;font-weight:600}
 .order-buttons{display:flex;gap:10px;margin-top:20px}
-.order-buttons button{
-flex:1;padding:14px 8px;border:1px solid #A78343;
-cursor:pointer;font-size:11px;letter-spacing:1px;
-}
+.order-buttons button{flex:1;padding:14px 8px;border:1px solid #A78343;font-size:11px;letter-spacing:1px}
 .place-order{background:#102B22;color:#E4C98F}
 .place-order:hover{background:#C6A15B;color:#102B22}
 .close-order{background:transparent;color:#102B22}
-.close-order:hover{background:#EDE5D7}
 .order-note{font-size:10px;color:#777;text-align:center;margin-top:14px;line-height:1.7}
 
-/* ORDER CONFIRMATION SCREEN */
+/* CONFIRMATION */
 .confirmation-screen{
-display:none;
-position:fixed;
-inset:0;
-z-index:10000;
-background:#102B22;
-align-items:center;
-justify-content:center;
-padding:20px;
-text-align:center;
+display:none;position:fixed;inset:0;z-index:10000;background:#102B22;
+align-items:center;justify-content:center;padding:20px;text-align:center;
 }
 .confirmation-screen.show{display:flex}
 .confirmation-box{
-width:100%;
-max-width:520px;
-background:#F8F4EB;
-padding:45px 25px;
-border:1px solid #C6A15B;
-animation:confirmationPop .45s ease;
+width:100%;max-width:520px;background:#F8F4EB;padding:45px 25px;
+border:1px solid #C6A15B;animation:confirmationPop .45s ease;
 }
 @keyframes confirmationPop{
 from{transform:scale(.85);opacity:0}
 to{transform:scale(1);opacity:1}
 }
 .confirmation-check{
-width:85px;height:85px;
-border-radius:50%;
-background:#E3F1E5;
-color:#23834B;
-font-size:48px;
-display:flex;
-align-items:center;
-justify-content:center;
-margin:0 auto 22px;
-border:3px solid #23834B;
+width:85px;height:85px;border-radius:50%;background:#E3F1E5;color:#23834B;
+font-size:48px;display:flex;align-items:center;justify-content:center;
+margin:0 auto 22px;border:3px solid #23834B;
 }
-.confirmation-box h1{
-font:400 38px 'Playfair Display';
-color:#102B22;
-margin-bottom:15px;
-}
-.confirmation-box p{
-font-size:12px;
-color:#625C51;
-line-height:2;
-}
-.confirmation-order-id{
-background:#EDE5D7;
-padding:14px;
-margin:22px 0;
-color:#102B22;
-font-size:13px;
-font-weight:600;
-}
+.confirmation-box h1{font:400 38px 'Playfair Display';color:#102B22;margin-bottom:15px}
+.confirmation-box p{font-size:12px;color:#625C51;line-height:2}
+.confirmation-order-id{background:#EDE5D7;padding:14px;margin:22px 0;color:#102B22;font-size:13px;font-weight:600}
 .continue-btn{
-padding:14px 30px;
-background:#102B22;
-border:1px solid #C6A15B;
-color:#E4C98F;
-font-size:11px;
-letter-spacing:2px;
-cursor:pointer;
-margin-top:15px;
-}
-.continue-btn:hover{
-background:#C6A15B;
-color:#102B22;
+padding:14px 30px;background:#102B22;border:1px solid #C6A15B;
+color:#E4C98F;font-size:11px;letter-spacing:2px;margin-top:15px;
 }
 
+/* RESPONSIVE */
 @media(max-width:900px){
 .products-grid{grid-template-columns:repeat(2,1fr)}
 .category-grid{grid-template-columns:repeat(2,1fr)}
 .info-section{gap:30px;padding:60px 6%}
 }
 @media(max-width:600px){
-.navbar{flex-direction:column;gap:15px}
-.nav-links{gap:15px;flex-wrap:wrap;justify-content:center}
+.navbar{flex-direction:column;gap:12px}
+.nav-links{gap:12px;justify-content:center}
 .nav-links a{font-size:10px}
+.nav-icon{font-size:20px}
 .brand-name{letter-spacing:6px}
 .tagline{letter-spacing:3px;font-size:10px}
 .info-section{grid-template-columns:1fr;padding:55px 8%;gap:35px}
 .about-box{padding-right:0;border-right:none;border-bottom:1px solid #D6C7A7;padding-bottom:30px}
 .info-section h2{font-size:32px}
-#collections{padding:65px 5%}
+#collections{padding:80px 5% 65px}
 .category-grid{grid-template-columns:repeat(2,1fr);gap:13px}
 .category-card{height:220px}
 .category-info h3{font-size:19px}
-#productsSlide{padding:50px 5%}
+#productsSlide,#savedSlide{padding:65px 5% 50px}
 .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product-image{height:180px}
 .product-details{padding:12px 8px}
@@ -315,6 +296,7 @@ color:#102B22;
 .order-logo{font-size:25px}
 .confirmation-box{padding:35px 18px}
 .confirmation-box h1{font-size:32px}
+.slide-back{top:18px;left:12px;font-size:27px}
 }
 @media(max-width:380px){
 .products-grid{grid-template-columns:1fr}
@@ -329,10 +311,21 @@ color:#102B22;
 <div id="homePage">
 <nav class="navbar">
 <div class="nav-logo">RATNAVALI</div>
+
 <div class="nav-links">
 <a href="#" onclick="showHome();return false;"><span>⌂</span> Home</a>
 <a href="#about" onclick="showHome();"><span>✧</span> About Us</a>
 <a href="#contact" onclick="showHome();"><span>✉</span> Contact Us</a>
+
+<button class="nav-icon" onclick="showSaved('wishlist')" title="My Wishlist">
+♡
+<span class="nav-count" id="wishCount">0</span>
+</button>
+
+<button class="nav-icon" onclick="showSaved('cart')" title="My Cart">
+🛒
+<span class="nav-count" id="navCartCount">0</span>
+</button>
 </div>
 </nav>
 
@@ -353,7 +346,6 @@ creation reflects beauty, sophistication and timeless elegance.
 </section>
 
 <section class="info-section">
-
 <div class="about-box" id="about">
 <p class="info-label">OUR STORY</p>
 <h2>About <span>RATNAVALI</span></h2>
@@ -366,7 +358,6 @@ and the special moments of life. Our collections bring
 together traditional charm and modern elegance, helping
 you find the perfect jewellery for every occasion.
 </p>
-
 <div class="founder-card">
 <p class="founder-label">FOUNDER & OWNER</p>
 <h3>Madhavi Ratan Borase</h3>
@@ -383,28 +374,12 @@ Have a question about our jewellery collections?
 We would love to hear from you.
 For product enquiries and orders, contact us below.
 </p>
-
 <div class="contact-details">
-<div class="contact-item">
-<div class="contact-icon">♙</div>
-<span>Madhavi Ratan Borase</span>
+<div class="contact-item"><div class="contact-icon">♙</div><span>Madhavi Ratan Borase</span></div>
+<div class="contact-item"><div class="contact-icon">☎</div><a href="tel:8999670114">8999670114</a></div>
+<div class="contact-item"><div class="contact-icon">✉</div><a href="mailto:madhaviborase2006@gmail.com">madhaviborase2006@gmail.com</a></div>
+<div class="contact-item"><div class="contact-icon">♡</div><span>For Jewellery Enquiries & Orders</span></div>
 </div>
-<div class="contact-item">
-<div class="contact-icon">☎</div>
-<a href="tel:8999670114">8999670114</a>
-</div>
-<div class="contact-item">
-<div class="contact-icon">✉</div>
-<a href="mailto:madhaviborase2006@gmail.com">
-madhaviborase2006@gmail.com
-</a>
-</div>
-<div class="contact-item">
-<div class="contact-icon">♡</div>
-<span>For Jewellery Enquiries & Orders</span>
-</div>
-</div>
-
 <div class="social-links">
 <a href="https://wa.me/918999670114" target="_blank" title="WhatsApp">◉</a>
 <a href="mailto:madhaviborase2006@gmail.com" title="Email">✉</a>
@@ -425,8 +400,10 @@ madhaviborase2006@gmail.com
 </footer>
 </div>
 
-<!-- SLIDE 2: CATEGORIES -->
+<!-- CATEGORIES -->
 <section id="collections">
+<button class="slide-back" onclick="goBack()" aria-label="Go back">←</button>
+
 <div class="collections-heading">
 <p class="collection-label">THE WORLD OF RATNAVALI</p>
 <h2>Explore Our <span>Collections</span></h2>
@@ -435,30 +412,12 @@ madhaviborase2006@gmail.com
 </div>
 
 <div class="category-grid">
-<div class="category-card">
-<img src="images/ring.jpg" alt="Rings">
-<div class="category-info"><h3>Rings</h3></div>
-</div>
-<div class="category-card">
-<img src="images/Earrings.webp" alt="Earrings">
-<div class="category-info"><h3>Earrings</h3></div>
-</div>
-<div class="category-card">
-<img src="images/Necklace set.jpg" alt="Necklace Set">
-<div class="category-info"><h3>Necklace Set</h3></div>
-</div>
-<div class="category-card">
-<img src="images/Bracelet.jpg" alt="Bracelets">
-<div class="category-info"><h3>Bracelets</h3></div>
-</div>
-<div class="category-card">
-<img src="images/Bangles.avif" alt="Bangles">
-<div class="category-info"><h3>Bangles</h3></div>
-</div>
-<div class="category-card">
-<img src="images/Nath.jpg" alt="Maharashtrian Nath">
-<div class="category-info"><h3>Maharashtrian Nath</h3></div>
-</div>
+<div class="category-card"><img src="images/ring.jpg" alt="Rings"><div class="category-info"><h3>Rings</h3></div></div>
+<div class="category-card"><img src="images/Earrings.webp" alt="Earrings"><div class="category-info"><h3>Earrings</h3></div></div>
+<div class="category-card"><img src="images/Necklace set.jpg" alt="Necklace Set"><div class="category-info"><h3>Necklace Set</h3></div></div>
+<div class="category-card"><img src="images/Bracelet.jpg" alt="Bracelets"><div class="category-info"><h3>Bracelets</h3></div></div>
+<div class="category-card"><img src="images/Bangles.avif" alt="Bangles"><div class="category-info"><h3>Bangles</h3></div></div>
+<div class="category-card"><img src="images/Nath.jpg" alt="Maharashtrian Nath"><div class="category-info"><h3>Maharashtrian Nath</h3></div></div>
 </div>
 
 <div class="view-more">
@@ -466,15 +425,15 @@ madhaviborase2006@gmail.com
 </div>
 </section>
 
-<!-- SLIDE 3: PRODUCTS -->
+<!-- PRODUCTS -->
 <section id="productsSlide">
+<button class="slide-back" onclick="goBack()" aria-label="Go back">←</button>
+
 <div class="products-heading">
 <p>THE EXCLUSIVE COLLECTION</p>
 <h2>Discover Our <span>Jewellery</span></h2>
 <div class="gold-line"></div>
 </div>
-
-<button class="back-btn" onclick="showCollections()">← BACK TO COLLECTIONS</button>
 
 <div class="product-tools">
 <select id="categoryFilter" onchange="displayProducts()">
@@ -493,10 +452,26 @@ madhaviborase2006@gmail.com
 <p class="empty-message" id="emptyMessage">No products found.</p>
 </section>
 
-<!-- ORDER FORM POPUP -->
+<!-- WISHLIST AND CART PAGE -->
+<section id="savedSlide">
+<button class="slide-back" onclick="goBack()" aria-label="Go back">←</button>
+
+<div class="products-heading">
+<p id="savedLabel">YOUR PERSONAL COLLECTION</p>
+<h2 id="savedTitle">My <span>Wishlist</span></h2>
+<div class="gold-line"></div>
+</div>
+<p class="saved-summary" id="savedSummary"></p>
+<div class="products-grid" id="savedGrid"></div>
+<div class="saved-empty" id="savedEmpty" style="display:none">
+♡
+<p id="savedEmptyText">Your collection is empty.</p>
+</div>
+</section>
+
+<!-- ORDER FORM -->
 <div class="order-modal" id="orderModal">
 <div class="order-box">
-
 <div class="order-logo">RATNAVALI</div>
 <p class="order-subtitle">THE ART OF TIMELESS ELEGANCE</p>
 <div class="gold-line"></div>
@@ -504,47 +479,38 @@ madhaviborase2006@gmail.com
 
 <form id="orderForm" onsubmit="submitOrder(event)">
 <div class="order-form">
-
 <div class="order-field full">
 <label for="customerName">Full Name *</label>
 <input type="text" id="customerName" required maxlength="80" placeholder="Enter your full name">
 </div>
-
 <div class="order-field">
 <label for="customerMobile">Mobile Number *</label>
 <input type="tel" id="customerMobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10 digit mobile number">
 </div>
-
 <div class="order-field">
 <label for="customerEmail">Email Address</label>
 <input type="email" id="customerEmail" maxlength="100" placeholder="Enter your email">
 </div>
-
 <div class="order-field full">
 <label for="customerAddress">Full Address *</label>
 <textarea id="customerAddress" required maxlength="300" placeholder="House number, Street, Area"></textarea>
 </div>
-
 <div class="order-field">
 <label for="customerCity">City *</label>
 <input type="text" id="customerCity" required maxlength="60" placeholder="Enter city">
 </div>
-
 <div class="order-field">
 <label for="customerState">State *</label>
 <input type="text" id="customerState" required maxlength="60" placeholder="Enter state">
 </div>
-
 <div class="order-field">
 <label for="customerPin">PIN Code *</label>
 <input type="text" id="customerPin" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" placeholder="6 digit PIN">
 </div>
-
 <div class="order-field">
 <label for="orderQuantity">Quantity *</label>
 <input type="number" id="orderQuantity" min="1" max="20" value="1" required>
 </div>
-
 <div class="order-field full">
 <label for="paymentMethod">Payment Method *</label>
 <select id="paymentMethod" required>
@@ -552,7 +518,6 @@ madhaviborase2006@gmail.com
 <option value="Online Payment - to be confirmed">Online Payment - to be confirmed</option>
 </select>
 </div>
-
 <div class="order-field full">
 <label for="customerMessage">Additional Message</label>
 <textarea id="customerMessage" maxlength="300" placeholder="Any special instructions?"></textarea>
@@ -560,148 +525,174 @@ madhaviborase2006@gmail.com
 </div>
 
 <div class="order-total" id="orderTotal">Total: ₹0</div>
-
 <div class="order-buttons">
 <button type="submit" class="place-order">PLACE ORDER →</button>
 <button type="button" class="close-order" onclick="closeOrder()">CANCEL</button>
 </div>
-
-<p class="order-note">
-Your order will be confirmed after placing your order.
-</p>
+<p class="order-note">Your order will be confirmed after placing your order.</p>
 </form>
 </div>
 </div>
 
-<!-- ORDER CONFIRMED SCREEN -->
+<!-- ORDER CONFIRMATION -->
 <div class="confirmation-screen" id="confirmationScreen">
 <div class="confirmation-box">
 <div class="confirmation-check">✓</div>
 <h1>Order Confirmed!</h1>
 <p>Your order has been placed successfully.</p>
 <p>Thank you for choosing RATNAVALI.</p>
-<div class="confirmation-order-id" id="confirmationOrderId">
-Order ID:
-</div>
+<div class="confirmation-order-id" id="confirmationOrderId">Order ID:</div>
 <p>We appreciate your trust in RATNAVALI.</p>
-<button class="continue-btn" onclick="finishOrder()">
-CONTINUE SHOPPING →
-</button>
+<button class="continue-btn" onclick="finishOrder()">CONTINUE SHOPPING →</button>
 </div>
 </div>
 
 <script>
 
 /* ALL 30 PRODUCTS */
-
 const products = [
-
-/* RINGS */
 {name:"Diamond Solitaire Ring",price:2499,category:"Rings",image:"images/Ring 4.webp"},
 {name:"Elegant Gold Ring",price:3299,category:"Rings",image:"images/Ring 3.jpg"},
 {name:"Pearl Accent Ring",price:1899,category:"Rings",image:"images/Ring 2.avif"},
 {name:"Classic Crystal Ring",price:2799,category:"Rings",image:"images/Ring 1.jpg"},
 {name:"Premium Designer Ring",price:3599,category:"Rings",image:"images/Ring 5.jpg"},
 
-/* EARRINGS */
 {name:"Golden Drop Earrings",price:1599,category:"Earrings",image:"images/Earring 5.webp"},
 {name:"Pearl Stud Earrings",price:999,category:"Earrings",image:"images/Earring 1.jpg"},
 {name:"Crystal Hanging Earrings",price:2199,category:"Earrings",image:"images/Earring 2.jpg"},
 {name:"Elegant Party Earrings",price:1799,category:"Earrings",image:"images/Earring 3.jpg"},
 {name:"Designer Pearl Earrings",price:2499,category:"Earrings",image:"images/Earring 4.avif"},
 
-/* NECKLACE SET */
 {name:"Royal Diamond Necklace",price:5999,category:"Necklace Set",image:"images/Necklace set 1.webp"},
 {name:"Pearl Necklace Set",price:4299,category:"Necklace Set",image:"images/Necklace set 5.jpg"},
 {name:"Elegant Gold Necklace",price:4999,category:"Necklace Set",image:"images/Necklace set 4.avif"},
 {name:"Crystal Necklace Set",price:6999,category:"Necklace Set",image:"images/Necklace set 3.jpg"},
 {name:"Premium Necklace Set",price:5599,category:"Necklace Set",image:"images/Necklace set 2.jpg"},
 
-/* BRACELETS */
 {name:"Golden Charm Bracelet",price:1899,category:"Bracelets",image:"images/Bracelet 2.jpg"},
 {name:"Diamond Bracelet",price:2599,category:"Bracelets",image:"images/Bracelet 1.jpg"},
 {name:"Pearl Bracelet",price:1499,category:"Bracelets",image:"images/Bracelet 5.webp"},
 {name:"Elegant Crystal Bracelet",price:2199,category:"Bracelets",image:"images/Bracelet 4.avif"},
 {name:"Designer Gold Bracelet",price:2899,category:"Bracelets",image:"images/Bracelet 3.webp"},
 
-/* BANGLES */
 {name:"Traditional Gold Bangles",price:3599,category:"Bangles",image:"images/Bangles 5.avif"},
 {name:"Designer Kada Bangles",price:2999,category:"Bangles",image:"images/Bangles 4.webp"},
 {name:"Classic Gold Bangles",price:3999,category:"Bangles",image:"images/Bangles 3.jpg"},
 {name:"Traditional Designer Bangles",price:3299,category:"Bangles",image:"images/Bangles 2.avif"},
 {name:"Premium Gold Bangles",price:4599,category:"Bangles",image:"images/Bangles 1.jpg"},
 
-/* MAHARASHTRIAN NATH */
 {name:"Traditional Maharashtrian Nath",price:1299,category:"Maharashtrian Nath",image:"images/Nath 1.webp"},
 {name:"Pearl Maharashtrian Nath",price:1599,category:"Maharashtrian Nath",image:"images/Nath 5.jpg"},
 {name:"Royal Gold Nath",price:1899,category:"Maharashtrian Nath",image:"images/Nath 4.jpg"},
 {name:"Traditional Pearl Nath",price:1499,category:"Maharashtrian Nath",image:"images/Nath 3.jpg"},
 {name:"Designer Maharashtrian Nath",price:1999,category:"Maharashtrian Nath",image:"images/Nath 2.jpg"}
-
 ];
 
-let cart=[];
-let likedProducts=[];
-let selectedProductIndex=null;
+/* LOAD SAVED CART AND WISHLIST */
+function loadSavedData(key, fallback){
+try{
+const data=JSON.parse(localStorage.getItem(key));
+return Array.isArray(data)?data:fallback;
+}catch(error){
+return fallback;
+}
+}
 
-/* SLIDE FUNCTIONS */
+let cart=loadSavedData("ratnavaliCart",[]);
+let likedProducts=loadSavedData("ratnavaliWishlist",[]);
+let selectedProductIndex=null;
+let savedView="wishlist";
+
+/* SAVE DATA */
+function saveData(){
+localStorage.setItem("ratnavaliCart",JSON.stringify(cart));
+localStorage.setItem("ratnavaliWishlist",JSON.stringify(likedProducts));
+}
+
+/* SLIDE HISTORY */
+let pageHistory=["home"];
+let currentPage="home";
 
 function hideAllSlides(){
 document.getElementById("homePage").style.display="none";
 document.getElementById("collections").style.display="none";
 document.getElementById("productsSlide").style.display="none";
+document.getElementById("savedSlide").style.display="none";
+}
+
+function navigateTo(page){
+if(page!==currentPage){
+pageHistory.push(currentPage);
+currentPage=page;
+}
+showCurrentPage();
+}
+
+function showCurrentPage(){
+hideAllSlides();
+
+if(currentPage==="home"){
+document.getElementById("homePage").style.display="block";
+}else if(currentPage==="collections"){
+document.getElementById("collections").style.display="block";
+}else if(currentPage==="products"){
+document.getElementById("productsSlide").style.display="block";
+displayProducts();
+}else if(currentPage==="saved"){
+document.getElementById("savedSlide").style.display="block";
+renderSaved();
+}
+
+window.scrollTo(0,0);
+}
+
+function goBack(){
+if(pageHistory.length>0){
+currentPage=pageHistory.pop();
+showCurrentPage();
+}else{
+currentPage="home";
+showCurrentPage();
+}
 }
 
 function showHome(){
-hideAllSlides();
-document.getElementById("homePage").style.display="block";
-window.scrollTo(0,0);
+navigateTo("home");
 }
 
 function showCollections(){
-hideAllSlides();
-document.getElementById("collections").style.display="block";
-window.scrollTo(0,0);
+navigateTo("collections");
 }
 
 function showProducts(){
-hideAllSlides();
-document.getElementById("productsSlide").style.display="block";
+navigateTo("products");
+document.getElementById("categoryFilter").value="All";
 displayProducts();
-window.scrollTo(0,0);
 }
 
-/* DISPLAY PRODUCTS */
+/* COUNTS */
+function updateCounts(){
+document.getElementById("wishCount").textContent=likedProducts.length;
 
-function displayProducts(){
+let totalItems=cart.reduce((sum,item)=>sum+item.quantity,0);
 
-const grid=document.getElementById("productsGrid");
-const filter=document.getElementById("categoryFilter").value;
+document.getElementById("navCartCount").textContent=totalItems;
+document.getElementById("cartCount").textContent="🛍 YOUR CART: "+totalItems+" ITEMS";
+}
 
-const filtered=filter==="All"
-?products
-:products.filter(p=>p.category===filter);
+/* PRODUCT CARD */
+function productCard(product,index,mode="products"){
 
-document.getElementById("emptyMessage").style.display=
-filtered.length?"none":"block";
-
-grid.innerHTML=filtered.map(product=>{
-
-const originalIndex=products.indexOf(product);
-const isLiked=likedProducts.includes(originalIndex);
+const isLiked=likedProducts.includes(index);
 
 return `
 <div class="product-card">
-
 <div class="product-image">
 <img src="${product.image}" alt="${product.name}"
 onerror="this.onerror=null;this.src='https://placehold.co/600x600/F8F4EB/102B22?text=RATNAVALI';">
 
 <button class="product-like ${isLiked?'liked':''}"
-id="like${originalIndex}"
-onclick="toggleLike(${originalIndex})">
-${isLiked?'♥':'♡'}
-</button>
+onclick="toggleLike(${index})">${isLiked?'♥':'♡'}</button>
 </div>
 
 <div class="product-details">
@@ -709,53 +700,162 @@ ${isLiked?'♥':'♡'}
 <h3>${product.name}</h3>
 <p class="product-price">₹${product.price.toLocaleString("en-IN")}</p>
 
+${mode==="cart"?`
+<div class="qty-controls">
+<button onclick="changeQuantity(${index},-1)">−</button>
+<span>Qty: ${cart.find(x=>x.index===index)?.quantity || 1}</span>
+<button onclick="changeQuantity(${index},1)">+</button>
+</div>
+<button class="remove-btn" onclick="removeFromCart(${index})">REMOVE FROM CART</button>
+<button class="product-actions buy-btn" style="width:100%;margin-top:8px;background:#102B22;color:#E4C98F" onclick="buyNow(${index})">BUY NOW</button>
+`:`
 <div class="product-actions">
-<button onclick="addToCart(${originalIndex})">ADD TO CART 🛒</button>
-<button class="buy-btn" onclick="buyNow(${originalIndex})">BUY NOW</button>
+<button onclick="addToCart(${index})">ADD TO CART 🛒</button>
+<button class="buy-btn" onclick="buyNow(${index})">BUY NOW</button>
+${mode==="wishlist"?`<button onclick="toggleLike(${index})">REMOVE FROM WISHLIST</button>`:""}
 </div>
+`}
 </div>
-
 </div>
 `;
+}
+
+/* DISPLAY PRODUCTS */
+function displayProducts(){
+const grid=document.getElementById("productsGrid");
+const filter=document.getElementById("categoryFilter").value;
+
+const filtered=filter==="All"?products:products.filter(p=>p.category===filter);
+
+document.getElementById("emptyMessage").style.display=filtered.length?"none":"block";
+
+grid.innerHTML=filtered.map(product=>{
+const index=products.indexOf(product);
+return productCard(product,index);
 }).join("");
+
+updateCounts();
 }
 
 /* LIKE */
-
 function toggleLike(index){
-
-const button=document.getElementById("like"+index);
-
 if(likedProducts.includes(index)){
 likedProducts=likedProducts.filter(i=>i!==index);
-button.classList.remove("liked");
-button.textContent="♡";
 }else{
 likedProducts.push(index);
-button.classList.add("liked");
-button.textContent="♥";
+}
+
+saveData();
+updateCounts();
+
+if(document.getElementById("productsSlide").style.display==="block"){
+displayProducts();
+}
+
+if(document.getElementById("savedSlide").style.display==="block"){
+renderSaved();
 }
 }
 
-/* CART */
-
+/* ADD TO CART */
 function addToCart(index){
-cart.push(products[index]);
-document.getElementById("cartCount").textContent=
-"🛍 YOUR CART: "+cart.length+" ITEMS";
+const existing=cart.find(item=>item.index===index);
+
+if(existing){
+existing.quantity++;
+}else{
+cart.push({index:index,quantity:1});
+}
+
+saveData();
+updateCounts();
 alert(products[index].name+" added to your cart!");
 }
 
+/* REMOVE CART */
+function removeFromCart(index){
+cart=cart.filter(item=>item.index!==index);
+saveData();
+updateCounts();
+renderSaved();
+}
+
+/* CHANGE QUANTITY */
+function changeQuantity(index,amount){
+const item=cart.find(x=>x.index===index);
+if(!item)return;
+
+item.quantity+=amount;
+
+if(item.quantity<=0){
+removeFromCart(index);
+return;
+}
+
+saveData();
+updateCounts();
+renderSaved();
+}
+
+/* WISHLIST AND CART PAGE */
+function showSaved(type){
+savedView=type;
+
+if(type==="wishlist"){
+document.getElementById("savedLabel").textContent="YOUR PERSONAL COLLECTION";
+document.getElementById("savedTitle").innerHTML='My <span>Wishlist</span>';
+document.getElementById("savedEmptyText").textContent="Your wishlist is empty. Start liking your favourite jewellery!";
+}else{
+document.getElementById("savedLabel").textContent="YOUR SELECTED JEWELLERY";
+document.getElementById("savedTitle").innerHTML='My <span>Shopping Cart</span>';
+document.getElementById("savedEmptyText").textContent="Your shopping cart is empty. Add your favourite jewellery!";
+}
+
+navigateTo("saved");
+renderSaved();
+}
+
+/* RENDER SAVED ITEMS */
+function renderSaved(){
+const grid=document.getElementById("savedGrid");
+const empty=document.getElementById("savedEmpty");
+
+let items=[];
+
+if(savedView==="wishlist"){
+items=likedProducts.map(index=>({index:index,product:products[index]}));
+}else{
+items=cart.map(item=>({index:item.index,product:products[item.index]}));
+}
+
+document.getElementById("savedSummary").textContent=
+items.length+" PRODUCTS IN YOUR "+(savedView==="wishlist"?"WISHLIST":"CART");
+
+if(items.length===0){
+grid.innerHTML="";
+empty.style.display="block";
+}else{
+empty.style.display="none";
+
+grid.innerHTML=items.map(item=>{
+if(savedView==="wishlist"){
+return productCard(item.product,item.index,"wishlist");
+}else{
+return productCard(item.product,item.index,"cart");
+}
+}).join("");
+}
+
+updateCounts();
+}
+
 /* BUY NOW */
-
 function buyNow(index){
-
 selectedProductIndex=index;
 const product=products[index];
 
 document.getElementById("orderProduct").innerHTML=
-"<strong>"+product.name+"</strong>Price: ₹"+
-product.price.toLocaleString("en-IN");
+"<strong>"+product.name+"</strong>Price: ₹"+product.price.toLocaleString("en-IN");
 
 document.getElementById("orderQuantity").value=1;
 updateOrderTotal();
@@ -764,10 +864,8 @@ document.getElementById("orderModal").style.display="block";
 document.body.style.overflow="hidden";
 }
 
-/* UPDATE TOTAL */
-
+/* TOTAL */
 function updateOrderTotal(){
-
 if(selectedProductIndex===null)return;
 
 const quantity=Number(document.getElementById("orderQuantity").value);
@@ -780,7 +878,6 @@ document.getElementById("orderTotal").textContent=
 document.getElementById("orderQuantity").addEventListener("input",updateOrderTotal);
 
 /* CLOSE FORM */
-
 function closeOrder(){
 document.getElementById("orderModal").style.display="none";
 document.body.style.overflow="auto";
@@ -788,9 +885,7 @@ selectedProductIndex=null;
 }
 
 /* SUCCESS SOUND */
-
 function playSuccessSound(){
-
 try{
 const AudioContextClass=window.AudioContext||window.webkitAudioContext;
 if(!AudioContextClass)return;
@@ -805,7 +900,6 @@ const notes=[
 ];
 
 notes.forEach(note=>{
-
 const oscillator=audioContext.createOscillator();
 const gain=audioContext.createGain();
 
@@ -821,21 +915,16 @@ gain.connect(audioContext.destination);
 
 oscillator.start(audioContext.currentTime+note.start);
 oscillator.stop(audioContext.currentTime+note.start+0.5);
-
 });
 
 setTimeout(()=>audioContext.close(),1500);
-
 }catch(error){
 console.log("Sound could not be played.");
 }
-
 }
 
-/* SUBMIT ORDER - ORDER CONFIRMED */
-
+/* SUBMIT ORDER */
 function submitOrder(event){
-
 event.preventDefault();
 
 if(selectedProductIndex===null)return;
@@ -861,11 +950,15 @@ return;
 
 const orderNumber="RAT"+Date.now().toString().slice(-8);
 
-document.getElementById("confirmationOrderId").textContent=
-"Order ID: "+orderNumber;
+document.getElementById("confirmationOrderId").textContent="Order ID: "+orderNumber;
 
 document.getElementById("orderModal").style.display="none";
 document.getElementById("orderForm").reset();
+
+cart=cart.filter(item=>item.index!==selectedProductIndex);
+likedProducts=likedProducts.filter(index=>index!==selectedProductIndex);
+saveData();
+updateCounts();
 
 selectedProductIndex=null;
 
@@ -873,21 +966,20 @@ document.getElementById("confirmationScreen").classList.add("show");
 document.body.style.overflow="hidden";
 
 playSuccessSound();
-
 }
 
-/* CONTINUE SHOPPING */
-
+/* CONTINUE */
 function finishOrder(){
-
 document.getElementById("confirmationScreen").classList.remove("show");
 document.body.style.overflow="auto";
-
-showHome();
-
+pageHistory=[];
+currentPage="home";
+showCurrentPage();
 }
 
-</script>
+/* INITIAL COUNTS */
+updateCounts();
 
+</script>
 </body>
 </html>
