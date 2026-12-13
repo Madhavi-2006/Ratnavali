@@ -1,0 +1,893 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RATNAVALI | Timeless Elegance</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#102B22;color:#F8F4EB}
+button{font-family:inherit}
+
+/* NAVBAR */
+.navbar{
+padding:18px 7%;display:flex;justify-content:space-between;
+align-items:center;background:#0A1E17;
+border-bottom:1px solid rgba(198,161,91,.3);
+}
+.nav-logo{font:500 27px 'Playfair Display';letter-spacing:4px;color:#D6B779}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{color:#F8F4EB;text-decoration:none;font-size:12px}
+.nav-links a:hover{color:#D6B779}
+.nav-links span{color:#D6B779;margin-right:6px}
+
+/* HOME */
+#homePage{display:block}
+.hero{
+min-height:90vh;display:flex;align-items:center;justify-content:center;
+text-align:center;padding:35px 20px;
+background:linear-gradient(rgba(10,25,19,.45),rgba(10,25,19,.78)),
+url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1800") center/cover no-repeat;
+}
+.hero-content{max-width:850px}
+.brand-name{
+font:500 clamp(48px,9vw,100px) 'Playfair Display';
+letter-spacing:12px;color:#E4C98F;margin-bottom:15px;
+}
+.tagline{font-size:12px;letter-spacing:5px;margin-bottom:55px}
+.hero h2{font:400 clamp(32px,5vw,58px) 'Playfair Display';margin-bottom:22px}
+.hero-description{max-width:650px;margin:0 auto 38px;font-size:13px;line-height:2;color:#E8E1D5}
+.explore-btn,.outline-btn{
+padding:15px 38px;border:1px solid #D6B779;background:transparent;
+color:#E4C98F;font-size:11px;letter-spacing:3px;cursor:pointer;transition:.3s;
+}
+.explore-btn:hover,.outline-btn:hover{background:#C6A15B;color:#102B22}
+
+/* ABOUT AND CONTACT */
+.info-section{
+display:grid;grid-template-columns:1.4fr 1fr;gap:50px;
+padding:75px 9%;background:#F8F4EB;color:#29251F;
+}
+.about-box{padding-right:35px;border-right:1px solid #D6C7A7}
+.info-label{color:#A78343;font-size:11px;letter-spacing:4px;margin-bottom:15px}
+.info-section h2{font:400 36px 'Playfair Display';margin-bottom:20px}
+.info-section h2 span{color:#A78343;font-style:italic}
+.info-section p{font-size:12px;line-height:2.2;color:#625C51}
+.gold-line{width:65px;height:1px;background:#C6A15B;margin:22px auto}
+
+.contact-details{margin-top:22px}
+.contact-item{
+display:flex;align-items:center;gap:13px;
+margin-bottom:18px;color:#625C51;font-size:12px;
+}
+.contact-icon{
+width:38px;height:38px;border:1px solid #C6A15B;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+color:#A78343;flex-shrink:0;font-size:16px;
+}
+.contact-item a{color:inherit;text-decoration:none}
+.contact-item a:hover{color:#A78343}
+
+.founder-card{
+margin-top:28px;padding:20px;background:#EEE6D8;
+border-left:3px solid #C6A15B;
+}
+.founder-card .founder-label{
+font-size:10px;letter-spacing:3px;color:#A78343;margin-bottom:8px;
+}
+.founder-card h3{
+font:500 23px 'Playfair Display';color:#102B22;margin-bottom:6px;
+}
+.founder-card p{font-size:11px;color:#625C51}
+
+.social-links{display:flex;gap:13px;margin-top:25px}
+.social-links a{
+width:36px;height:36px;border:1px solid #C6A15B;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+text-decoration:none;color:#A78343;font-size:15px;
+}
+.social-links a:hover{background:#C6A15B;color:white}
+
+/* FOOTER */
+footer{padding:25px 15px;background:#0A1E17;text-align:center}
+.footer-brand{font:25px 'Playfair Display';letter-spacing:5px;color:#D6B779;margin-bottom:10px}
+footer p{color:#BDB5A7;font-size:11px;line-height:2}
+.footer-links{margin:12px 0}
+.footer-links a{color:#E4C98F;text-decoration:none;font-size:11px;margin:0 10px}
+
+/* CATEGORIES */
+#collections{display:none;min-height:100vh;padding:80px 8% 70px;background:#102B22}
+.collections-heading{text-align:center;margin-bottom:45px}
+.collection-label{color:#C6A15B;font-size:11px;letter-spacing:5px;margin-bottom:15px}
+.collections-heading h2{font:400 clamp(35px,5vw,55px) 'Playfair Display'}
+.collections-heading h2 span{color:#D6B779;font-style:italic}
+.collection-subtitle{color:#D8D0C2;font-size:13px;font-weight:300}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.category-card{position:relative;height:320px;overflow:hidden;background:#19382D}
+.category-card img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.category-card:hover img{transform:scale(1.08)}
+.category-info{
+position:absolute;bottom:0;left:0;width:100%;padding:55px 15px 23px;
+text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.9));
+}
+.category-info h3{font:400 26px 'Playfair Display';color:white}
+.view-more{text-align:center;margin-top:50px}
+.view-more button{
+padding:15px 42px;border:1px solid #C6A15B;color:#E4C98F;
+background:transparent;font-size:11px;letter-spacing:3px;cursor:pointer;transition:.3s;
+}
+.view-more button:hover{background:#C6A15B;color:#102B22}
+
+/* PRODUCTS */
+#productsSlide{display:none;min-height:100vh;padding:65px 6%;background:#102B22}
+.products-heading{text-align:center;margin-bottom:35px}
+.products-heading p{color:#C6A15B;font-size:11px;letter-spacing:4px;margin-bottom:12px}
+.products-heading h2{font:400 clamp(32px,5vw,52px) 'Playfair Display'}
+.products-heading h2 span{color:#D6B779;font-style:italic}
+.back-btn{
+display:block;margin:0 auto 30px;padding:12px 25px;background:transparent;
+border:1px solid #C6A15B;color:#E4C98F;cursor:pointer;letter-spacing:2px;font-size:10px;
+}
+.back-btn:hover{background:#C6A15B;color:#102B22}
+.product-tools{text-align:center;margin-bottom:25px}
+.product-tools select{
+padding:11px 18px;background:#F8F4EB;color:#102B22;
+border:1px solid #C6A15B;font-family:inherit;
+}
+.cart-count{color:#E4C98F;font-size:13px;margin-top:15px}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.product-card{background:#F8F4EB;color:#29251F;overflow:hidden}
+.product-image{position:relative;height:250px;background:#E9E1D2}
+.product-image img{width:100%;height:100%;object-fit:cover;display:block}
+.product-like{
+position:absolute;top:12px;right:12px;width:38px;height:38px;
+border:0;border-radius:50%;background:white;color:#333;font-size:22px;cursor:pointer;
+}
+.product-like.liked{color:red}
+.product-details{padding:17px;text-align:center}
+.product-category{font-size:9px;letter-spacing:2px;color:#A78343;margin-bottom:7px}
+.product-details h3{font:500 18px 'Playfair Display';margin-bottom:9px}
+.product-price{color:#A78343;font-size:17px;font-weight:600;margin-bottom:14px}
+.product-actions{display:grid;gap:8px}
+.product-actions button{
+padding:11px 8px;border:1px solid #A78343;background:transparent;
+color:#102B22;cursor:pointer;font-size:10px;letter-spacing:1px;transition:.3s;
+}
+.product-actions button:hover{background:#102B22;color:#E4C98F}
+.product-actions .buy-btn{background:#102B22;color:#E4C98F}
+.product-actions .buy-btn:hover{background:#C6A15B;color:#102B22}
+.empty-message{text-align:center;color:#E4C98F;padding:30px;display:none}
+
+/* ORDER FORM */
+.order-modal{
+display:none;position:fixed;inset:0;z-index:9999;
+background:rgba(0,0,0,.82);overflow-y:auto;padding:20px 12px;
+}
+.order-box{
+max-width:650px;margin:20px auto;background:#F8F4EB;
+color:#29251F;padding:30px;border:1px solid #C6A15B;
+box-shadow:0 10px 50px rgba(0,0,0,.4);
+}
+.order-logo{
+font:500 30px 'Playfair Display';letter-spacing:4px;
+color:#A78343;text-align:center;
+}
+.order-subtitle{
+text-align:center;font-size:10px;letter-spacing:3px;
+color:#625C51;margin:8px 0 20px;
+}
+.order-product{
+background:#EDE5D7;padding:15px;margin-bottom:22px;
+text-align:center;color:#102B22;font-size:14px;
+}
+.order-product strong{display:block;font:20px 'Playfair Display';margin-bottom:5px}
+.order-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.order-field{display:flex;flex-direction:column;gap:6px}
+.order-field.full{grid-column:1/-1}
+.order-field label{font-size:11px;color:#625C51}
+.order-field input,.order-field textarea,.order-field select{
+width:100%;padding:12px;border:1px solid #D6C7A7;
+background:white;font-family:inherit;font-size:12px;color:#29251F;
+outline:none;border-radius:0;
+}
+.order-field input:focus,.order-field textarea:focus,.order-field select:focus{border-color:#A78343}
+.order-field textarea{min-height:75px;resize:vertical}
+.order-total{
+background:#EDE5D7;padding:13px;margin-top:18px;
+text-align:center;color:#102B22;font-weight:600;
+}
+.order-buttons{display:flex;gap:10px;margin-top:20px}
+.order-buttons button{
+flex:1;padding:14px 8px;border:1px solid #A78343;
+cursor:pointer;font-size:11px;letter-spacing:1px;
+}
+.place-order{background:#102B22;color:#E4C98F}
+.place-order:hover{background:#C6A15B;color:#102B22}
+.close-order{background:transparent;color:#102B22}
+.close-order:hover{background:#EDE5D7}
+.order-note{font-size:10px;color:#777;text-align:center;margin-top:14px;line-height:1.7}
+
+/* ORDER CONFIRMATION SCREEN */
+.confirmation-screen{
+display:none;
+position:fixed;
+inset:0;
+z-index:10000;
+background:#102B22;
+align-items:center;
+justify-content:center;
+padding:20px;
+text-align:center;
+}
+.confirmation-screen.show{display:flex}
+.confirmation-box{
+width:100%;
+max-width:520px;
+background:#F8F4EB;
+padding:45px 25px;
+border:1px solid #C6A15B;
+animation:confirmationPop .45s ease;
+}
+@keyframes confirmationPop{
+from{transform:scale(.85);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+.confirmation-check{
+width:85px;height:85px;
+border-radius:50%;
+background:#E3F1E5;
+color:#23834B;
+font-size:48px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0 auto 22px;
+border:3px solid #23834B;
+}
+.confirmation-box h1{
+font:400 38px 'Playfair Display';
+color:#102B22;
+margin-bottom:15px;
+}
+.confirmation-box p{
+font-size:12px;
+color:#625C51;
+line-height:2;
+}
+.confirmation-order-id{
+background:#EDE5D7;
+padding:14px;
+margin:22px 0;
+color:#102B22;
+font-size:13px;
+font-weight:600;
+}
+.continue-btn{
+padding:14px 30px;
+background:#102B22;
+border:1px solid #C6A15B;
+color:#E4C98F;
+font-size:11px;
+letter-spacing:2px;
+cursor:pointer;
+margin-top:15px;
+}
+.continue-btn:hover{
+background:#C6A15B;
+color:#102B22;
+}
+
+@media(max-width:900px){
+.products-grid{grid-template-columns:repeat(2,1fr)}
+.category-grid{grid-template-columns:repeat(2,1fr)}
+.info-section{gap:30px;padding:60px 6%}
+}
+@media(max-width:600px){
+.navbar{flex-direction:column;gap:15px}
+.nav-links{gap:15px;flex-wrap:wrap;justify-content:center}
+.nav-links a{font-size:10px}
+.brand-name{letter-spacing:6px}
+.tagline{letter-spacing:3px;font-size:10px}
+.info-section{grid-template-columns:1fr;padding:55px 8%;gap:35px}
+.about-box{padding-right:0;border-right:none;border-bottom:1px solid #D6C7A7;padding-bottom:30px}
+.info-section h2{font-size:32px}
+#collections{padding:65px 5%}
+.category-grid{grid-template-columns:repeat(2,1fr);gap:13px}
+.category-card{height:220px}
+.category-info h3{font-size:19px}
+#productsSlide{padding:50px 5%}
+.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-image{height:180px}
+.product-details{padding:12px 8px}
+.product-details h3{font-size:15px}
+.product-price{font-size:15px}
+.product-actions button{font-size:9px;padding:10px 4px}
+.order-box{padding:20px;margin:5px auto}
+.order-form{grid-template-columns:1fr}
+.order-field.full{grid-column:auto}
+.order-logo{font-size:25px}
+.confirmation-box{padding:35px 18px}
+.confirmation-box h1{font-size:32px}
+}
+@media(max-width:380px){
+.products-grid{grid-template-columns:1fr}
+.product-image{height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+<nav class="navbar">
+<div class="nav-logo">RATNAVALI</div>
+<div class="nav-links">
+<a href="#" onclick="showHome();return false;"><span>⌂</span> Home</a>
+<a href="#about" onclick="showHome();"><span>✧</span> About Us</a>
+<a href="#contact" onclick="showHome();"><span>✉</span> Contact Us</a>
+</div>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1 class="brand-name">RATNAVALI</h1>
+<p class="tagline">THE ART OF TIMELESS ELEGANCE</p>
+<h2>Elegance That Lasts Forever.</h2>
+<p class="hero-description">
+Discover a world of exquisite jewellery, where every
+creation reflects beauty, sophistication and timeless elegance.
+</p>
+<button class="explore-btn" onclick="showCollections()">EXPLORE MORE ↓</button>
+<p style="margin-top:35px;color:#E4C98F;font-size:11px;letter-spacing:2px;">
+✦ Crafted for Every Special Moment ✦
+</p>
+</div>
+</section>
+
+<section class="info-section">
+
+<div class="about-box" id="about">
+<p class="info-label">OUR STORY</p>
+<h2>About <span>RATNAVALI</span></h2>
+<div class="gold-line" style="margin:20px 0;"></div>
+<p>
+Welcome to RATNAVALI, a destination for timeless beauty
+and elegant jewellery. We believe jewellery is more than
+an accessory. It represents emotions, memories, traditions
+and the special moments of life. Our collections bring
+together traditional charm and modern elegance, helping
+you find the perfect jewellery for every occasion.
+</p>
+
+<div class="founder-card">
+<p class="founder-label">FOUNDER & OWNER</p>
+<h3>Madhavi Ratan Borase</h3>
+<p>Founder of RATNAVALI | The Art of Timeless Elegance</p>
+</div>
+</div>
+
+<div class="contact-box" id="contact">
+<p class="info-label">GET IN TOUCH</p>
+<h2>Contact <span>Us</span></h2>
+<div class="gold-line" style="margin:20px 0;"></div>
+<p>
+Have a question about our jewellery collections?
+We would love to hear from you.
+For product enquiries and orders, contact us below.
+</p>
+
+<div class="contact-details">
+<div class="contact-item">
+<div class="contact-icon">♙</div>
+<span>Madhavi Ratan Borase</span>
+</div>
+<div class="contact-item">
+<div class="contact-icon">☎</div>
+<a href="tel:8999670114">8999670114</a>
+</div>
+<div class="contact-item">
+<div class="contact-icon">✉</div>
+<a href="mailto:madhaviborase2006@gmail.com">
+madhaviborase2006@gmail.com
+</a>
+</div>
+<div class="contact-item">
+<div class="contact-icon">♡</div>
+<span>For Jewellery Enquiries & Orders</span>
+</div>
+</div>
+
+<div class="social-links">
+<a href="https://wa.me/918999670114" target="_blank" title="WhatsApp">◉</a>
+<a href="mailto:madhaviborase2006@gmail.com" title="Email">✉</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-brand">RATNAVALI</div>
+<p>THE ART OF TIMELESS ELEGANCE</p>
+<div class="footer-links">
+<a href="#home" onclick="showHome();">Home</a>
+<a href="#about" onclick="showHome();">About Us</a>
+<a href="#contact" onclick="showHome();">Contact Us</a>
+</div>
+<p>Founder & Owner: Madhavi Ratan Borase</p>
+<p>© 2026 RATNAVALI. All Rights Reserved.</p>
+</footer>
+</div>
+
+<!-- SLIDE 2: CATEGORIES -->
+<section id="collections">
+<div class="collections-heading">
+<p class="collection-label">THE WORLD OF RATNAVALI</p>
+<h2>Explore Our <span>Collections</span></h2>
+<div class="gold-line"></div>
+<p class="collection-subtitle">Discover jewellery that defines your elegance.</p>
+</div>
+
+<div class="category-grid">
+<div class="category-card">
+<img src="images/ring.jpg" alt="Rings">
+<div class="category-info"><h3>Rings</h3></div>
+</div>
+<div class="category-card">
+<img src="images/Earrings.webp" alt="Earrings">
+<div class="category-info"><h3>Earrings</h3></div>
+</div>
+<div class="category-card">
+<img src="images/Necklace set.jpg" alt="Necklace Set">
+<div class="category-info"><h3>Necklace Set</h3></div>
+</div>
+<div class="category-card">
+<img src="images/Bracelet.jpg" alt="Bracelets">
+<div class="category-info"><h3>Bracelets</h3></div>
+</div>
+<div class="category-card">
+<img src="images/Bangles.avif" alt="Bangles">
+<div class="category-info"><h3>Bangles</h3></div>
+</div>
+<div class="category-card">
+<img src="images/Nath.jpg" alt="Maharashtrian Nath">
+<div class="category-info"><h3>Maharashtrian Nath</h3></div>
+</div>
+</div>
+
+<div class="view-more">
+<button onclick="showProducts()">VIEW MORE →</button>
+</div>
+</section>
+
+<!-- SLIDE 3: PRODUCTS -->
+<section id="productsSlide">
+<div class="products-heading">
+<p>THE EXCLUSIVE COLLECTION</p>
+<h2>Discover Our <span>Jewellery</span></h2>
+<div class="gold-line"></div>
+</div>
+
+<button class="back-btn" onclick="showCollections()">← BACK TO COLLECTIONS</button>
+
+<div class="product-tools">
+<select id="categoryFilter" onchange="displayProducts()">
+<option value="All">All Jewellery</option>
+<option value="Rings">Rings</option>
+<option value="Earrings">Earrings</option>
+<option value="Necklace Set">Necklace Set</option>
+<option value="Bracelets">Bracelets</option>
+<option value="Bangles">Bangles</option>
+<option value="Maharashtrian Nath">Maharashtrian Nath</option>
+</select>
+<p class="cart-count" id="cartCount">🛍 YOUR CART: 0 ITEMS</p>
+</div>
+
+<div class="products-grid" id="productsGrid"></div>
+<p class="empty-message" id="emptyMessage">No products found.</p>
+</section>
+
+<!-- ORDER FORM POPUP -->
+<div class="order-modal" id="orderModal">
+<div class="order-box">
+
+<div class="order-logo">RATNAVALI</div>
+<p class="order-subtitle">THE ART OF TIMELESS ELEGANCE</p>
+<div class="gold-line"></div>
+<div class="order-product" id="orderProduct"></div>
+
+<form id="orderForm" onsubmit="submitOrder(event)">
+<div class="order-form">
+
+<div class="order-field full">
+<label for="customerName">Full Name *</label>
+<input type="text" id="customerName" required maxlength="80" placeholder="Enter your full name">
+</div>
+
+<div class="order-field">
+<label for="customerMobile">Mobile Number *</label>
+<input type="tel" id="customerMobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10 digit mobile number">
+</div>
+
+<div class="order-field">
+<label for="customerEmail">Email Address</label>
+<input type="email" id="customerEmail" maxlength="100" placeholder="Enter your email">
+</div>
+
+<div class="order-field full">
+<label for="customerAddress">Full Address *</label>
+<textarea id="customerAddress" required maxlength="300" placeholder="House number, Street, Area"></textarea>
+</div>
+
+<div class="order-field">
+<label for="customerCity">City *</label>
+<input type="text" id="customerCity" required maxlength="60" placeholder="Enter city">
+</div>
+
+<div class="order-field">
+<label for="customerState">State *</label>
+<input type="text" id="customerState" required maxlength="60" placeholder="Enter state">
+</div>
+
+<div class="order-field">
+<label for="customerPin">PIN Code *</label>
+<input type="text" id="customerPin" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" placeholder="6 digit PIN">
+</div>
+
+<div class="order-field">
+<label for="orderQuantity">Quantity *</label>
+<input type="number" id="orderQuantity" min="1" max="20" value="1" required>
+</div>
+
+<div class="order-field full">
+<label for="paymentMethod">Payment Method *</label>
+<select id="paymentMethod" required>
+<option value="Cash on Delivery">Cash on Delivery</option>
+<option value="Online Payment - to be confirmed">Online Payment - to be confirmed</option>
+</select>
+</div>
+
+<div class="order-field full">
+<label for="customerMessage">Additional Message</label>
+<textarea id="customerMessage" maxlength="300" placeholder="Any special instructions?"></textarea>
+</div>
+</div>
+
+<div class="order-total" id="orderTotal">Total: ₹0</div>
+
+<div class="order-buttons">
+<button type="submit" class="place-order">PLACE ORDER →</button>
+<button type="button" class="close-order" onclick="closeOrder()">CANCEL</button>
+</div>
+
+<p class="order-note">
+Your order will be confirmed after placing your order.
+</p>
+</form>
+</div>
+</div>
+
+<!-- ORDER CONFIRMED SCREEN -->
+<div class="confirmation-screen" id="confirmationScreen">
+<div class="confirmation-box">
+<div class="confirmation-check">✓</div>
+<h1>Order Confirmed!</h1>
+<p>Your order has been placed successfully.</p>
+<p>Thank you for choosing RATNAVALI.</p>
+<div class="confirmation-order-id" id="confirmationOrderId">
+Order ID:
+</div>
+<p>We appreciate your trust in RATNAVALI.</p>
+<button class="continue-btn" onclick="finishOrder()">
+CONTINUE SHOPPING →
+</button>
+</div>
+</div>
+
+<script>
+
+/* ALL 30 PRODUCTS */
+
+const products = [
+
+/* RINGS */
+{name:"Diamond Solitaire Ring",price:2499,category:"Rings",image:"images/Ring 4.webp"},
+{name:"Elegant Gold Ring",price:3299,category:"Rings",image:"images/Ring 3.jpg"},
+{name:"Pearl Accent Ring",price:1899,category:"Rings",image:"images/Ring 2.avif"},
+{name:"Classic Crystal Ring",price:2799,category:"Rings",image:"images/Ring 1.jpg"},
+{name:"Premium Designer Ring",price:3599,category:"Rings",image:"images/Ring 5.jpg"},
+
+/* EARRINGS */
+{name:"Golden Drop Earrings",price:1599,category:"Earrings",image:"images/Earring 5.webp"},
+{name:"Pearl Stud Earrings",price:999,category:"Earrings",image:"images/Earring 1.jpg"},
+{name:"Crystal Hanging Earrings",price:2199,category:"Earrings",image:"images/Earring 2.jpg"},
+{name:"Elegant Party Earrings",price:1799,category:"Earrings",image:"images/Earring 3.jpg"},
+{name:"Designer Pearl Earrings",price:2499,category:"Earrings",image:"images/Earring 4.avif"},
+
+/* NECKLACE SET */
+{name:"Royal Diamond Necklace",price:5999,category:"Necklace Set",image:"images/Necklace set 1.webp"},
+{name:"Pearl Necklace Set",price:4299,category:"Necklace Set",image:"images/Necklace set 5.jpg"},
+{name:"Elegant Gold Necklace",price:4999,category:"Necklace Set",image:"images/Necklace set 4.avif"},
+{name:"Crystal Necklace Set",price:6999,category:"Necklace Set",image:"images/Necklace set 3.jpg"},
+{name:"Premium Necklace Set",price:5599,category:"Necklace Set",image:"images/Necklace set 2.jpg"},
+
+/* BRACELETS */
+{name:"Golden Charm Bracelet",price:1899,category:"Bracelets",image:"images/Bracelet 2.jpg"},
+{name:"Diamond Bracelet",price:2599,category:"Bracelets",image:"images/Bracelet 1.jpg"},
+{name:"Pearl Bracelet",price:1499,category:"Bracelets",image:"images/Bracelet 5.webp"},
+{name:"Elegant Crystal Bracelet",price:2199,category:"Bracelets",image:"images/Bracelet 4.avif"},
+{name:"Designer Gold Bracelet",price:2899,category:"Bracelets",image:"images/Bracelet 3.webp"},
+
+/* BANGLES */
+{name:"Traditional Gold Bangles",price:3599,category:"Bangles",image:"images/Bangles 5.avif"},
+{name:"Designer Kada Bangles",price:2999,category:"Bangles",image:"images/Bangles 4.webp"},
+{name:"Classic Gold Bangles",price:3999,category:"Bangles",image:"images/Bangles 3.jpg"},
+{name:"Traditional Designer Bangles",price:3299,category:"Bangles",image:"images/Bangles 2.avif"},
+{name:"Premium Gold Bangles",price:4599,category:"Bangles",image:"images/Bangles 1.jpg"},
+
+/* MAHARASHTRIAN NATH */
+{name:"Traditional Maharashtrian Nath",price:1299,category:"Maharashtrian Nath",image:"images/Nath 1.webp"},
+{name:"Pearl Maharashtrian Nath",price:1599,category:"Maharashtrian Nath",image:"images/Nath 5.jpg"},
+{name:"Royal Gold Nath",price:1899,category:"Maharashtrian Nath",image:"images/Nath 4.jpg"},
+{name:"Traditional Pearl Nath",price:1499,category:"Maharashtrian Nath",image:"images/Nath 3.jpg"},
+{name:"Designer Maharashtrian Nath",price:1999,category:"Maharashtrian Nath",image:"images/Nath 2.jpg"}
+
+];
+
+let cart=[];
+let likedProducts=[];
+let selectedProductIndex=null;
+
+/* SLIDE FUNCTIONS */
+
+function hideAllSlides(){
+document.getElementById("homePage").style.display="none";
+document.getElementById("collections").style.display="none";
+document.getElementById("productsSlide").style.display="none";
+}
+
+function showHome(){
+hideAllSlides();
+document.getElementById("homePage").style.display="block";
+window.scrollTo(0,0);
+}
+
+function showCollections(){
+hideAllSlides();
+document.getElementById("collections").style.display="block";
+window.scrollTo(0,0);
+}
+
+function showProducts(){
+hideAllSlides();
+document.getElementById("productsSlide").style.display="block";
+displayProducts();
+window.scrollTo(0,0);
+}
+
+/* DISPLAY PRODUCTS */
+
+function displayProducts(){
+
+const grid=document.getElementById("productsGrid");
+const filter=document.getElementById("categoryFilter").value;
+
+const filtered=filter==="All"
+?products
+:products.filter(p=>p.category===filter);
+
+document.getElementById("emptyMessage").style.display=
+filtered.length?"none":"block";
+
+grid.innerHTML=filtered.map(product=>{
+
+const originalIndex=products.indexOf(product);
+const isLiked=likedProducts.includes(originalIndex);
+
+return `
+<div class="product-card">
+
+<div class="product-image">
+<img src="${product.image}" alt="${product.name}"
+onerror="this.onerror=null;this.src='https://placehold.co/600x600/F8F4EB/102B22?text=RATNAVALI';">
+
+<button class="product-like ${isLiked?'liked':''}"
+id="like${originalIndex}"
+onclick="toggleLike(${originalIndex})">
+${isLiked?'♥':'♡'}
+</button>
+</div>
+
+<div class="product-details">
+<p class="product-category">${product.category}</p>
+<h3>${product.name}</h3>
+<p class="product-price">₹${product.price.toLocaleString("en-IN")}</p>
+
+<div class="product-actions">
+<button onclick="addToCart(${originalIndex})">ADD TO CART 🛒</button>
+<button class="buy-btn" onclick="buyNow(${originalIndex})">BUY NOW</button>
+</div>
+</div>
+
+</div>
+`;
+}).join("");
+}
+
+/* LIKE */
+
+function toggleLike(index){
+
+const button=document.getElementById("like"+index);
+
+if(likedProducts.includes(index)){
+likedProducts=likedProducts.filter(i=>i!==index);
+button.classList.remove("liked");
+button.textContent="♡";
+}else{
+likedProducts.push(index);
+button.classList.add("liked");
+button.textContent="♥";
+}
+}
+
+/* CART */
+
+function addToCart(index){
+cart.push(products[index]);
+document.getElementById("cartCount").textContent=
+"🛍 YOUR CART: "+cart.length+" ITEMS";
+alert(products[index].name+" added to your cart!");
+}
+
+/* BUY NOW */
+
+function buyNow(index){
+
+selectedProductIndex=index;
+const product=products[index];
+
+document.getElementById("orderProduct").innerHTML=
+"<strong>"+product.name+"</strong>Price: ₹"+
+product.price.toLocaleString("en-IN");
+
+document.getElementById("orderQuantity").value=1;
+updateOrderTotal();
+
+document.getElementById("orderModal").style.display="block";
+document.body.style.overflow="hidden";
+}
+
+/* UPDATE TOTAL */
+
+function updateOrderTotal(){
+
+if(selectedProductIndex===null)return;
+
+const quantity=Number(document.getElementById("orderQuantity").value);
+const product=products[selectedProductIndex];
+
+document.getElementById("orderTotal").textContent=
+"Total Amount: ₹"+(product.price*quantity).toLocaleString("en-IN");
+}
+
+document.getElementById("orderQuantity").addEventListener("input",updateOrderTotal);
+
+/* CLOSE FORM */
+
+function closeOrder(){
+document.getElementById("orderModal").style.display="none";
+document.body.style.overflow="auto";
+selectedProductIndex=null;
+}
+
+/* SUCCESS SOUND */
+
+function playSuccessSound(){
+
+try{
+const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+if(!AudioContextClass)return;
+
+const audioContext=new AudioContextClass();
+
+const notes=[
+{frequency:523.25,start:0},
+{frequency:659.25,start:0.13},
+{frequency:783.99,start:0.26},
+{frequency:1046.50,start:0.42}
+];
+
+notes.forEach(note=>{
+
+const oscillator=audioContext.createOscillator();
+const gain=audioContext.createGain();
+
+oscillator.type="sine";
+oscillator.frequency.value=note.frequency;
+
+gain.gain.setValueAtTime(0,audioContext.currentTime+note.start);
+gain.gain.linearRampToValueAtTime(0.18,audioContext.currentTime+note.start+0.03);
+gain.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+note.start+0.45);
+
+oscillator.connect(gain);
+gain.connect(audioContext.destination);
+
+oscillator.start(audioContext.currentTime+note.start);
+oscillator.stop(audioContext.currentTime+note.start+0.5);
+
+});
+
+setTimeout(()=>audioContext.close(),1500);
+
+}catch(error){
+console.log("Sound could not be played.");
+}
+
+}
+
+/* SUBMIT ORDER - ORDER CONFIRMED */
+
+function submitOrder(event){
+
+event.preventDefault();
+
+if(selectedProductIndex===null)return;
+
+const mobile=document.getElementById("customerMobile").value.trim();
+const pin=document.getElementById("customerPin").value.trim();
+const quantity=Number(document.getElementById("orderQuantity").value);
+
+if(!/^[0-9]{10}$/.test(mobile)){
+alert("Please enter a valid 10 digit mobile number.");
+return;
+}
+
+if(!/^[0-9]{6}$/.test(pin)){
+alert("Please enter a valid 6 digit PIN Code.");
+return;
+}
+
+if(!Number.isInteger(quantity)||quantity<1||quantity>20){
+alert("Please enter quantity between 1 and 20.");
+return;
+}
+
+const orderNumber="RAT"+Date.now().toString().slice(-8);
+
+document.getElementById("confirmationOrderId").textContent=
+"Order ID: "+orderNumber;
+
+document.getElementById("orderModal").style.display="none";
+document.getElementById("orderForm").reset();
+
+selectedProductIndex=null;
+
+document.getElementById("confirmationScreen").classList.add("show");
+document.body.style.overflow="hidden";
+
+playSuccessSound();
+
+}
+
+/* CONTINUE SHOPPING */
+
+function finishOrder(){
+
+document.getElementById("confirmationScreen").classList.remove("show");
+document.body.style.overflow="auto";
+
+showHome();
+
+}
+
+</script>
+
+</body>
+</html>
